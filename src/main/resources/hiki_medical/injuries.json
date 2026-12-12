@@ -1,0 +1,14 @@
+{
+  "wound_duration_ticks": 6000,
+  "bleed_duration_ticks": 2400,
+  "wound_chance": 0.65,
+  "bleed_chance": 0.65,
+  "minimum_hit_damage": 2.0,
+  "bleed_excess_damage_thresholds": [4.0, 10.0],
+  "blood_loss_per_second": [0.24, 0.8, 2.4],
+  "minimum_blood_loss": 0.08,
+  "blood_regeneration_per_second": 0.025,
+  "regenerate_above_food_level": 16,
+  "fatal_at_zero_blood": true,
+  "bandaged_bleed_divisor": 4.0
+}

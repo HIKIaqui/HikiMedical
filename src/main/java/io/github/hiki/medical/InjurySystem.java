@@ -177,8 +177,11 @@ final class InjurySystem {
             maxHealth.addTransientModifier(new AttributeModifier(
                     BLOOD_MODIFIER, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
-        if (player.getHealth() > player.getMaxHealth()) {
-            player.setHealth(player.getMaxHealth());
+        float health = player.getHealth();
+        float limit = player.getMaxHealth();
+        if (health > limit) {
+            SilentHealthClamp.send(player, health, limit);
+            player.setHealth(limit);
         }
     }
 

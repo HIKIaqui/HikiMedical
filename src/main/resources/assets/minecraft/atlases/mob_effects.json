@@ -24,6 +24,11 @@
       "type": "minecraft:single",
       "resource": "minecraft:mob_effect/wither",
       "sprite": "hiki_medical:impaired_clotting"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "hiki_medical:mob_effect/antibiotic_action",
+      "sprite": "createbigpharma:antibiotic_action"
     }
   ]
 }

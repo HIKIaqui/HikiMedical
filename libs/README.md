@@ -65,7 +65,7 @@ entra no próximo pulso.
 já inicializados usam a gamerule salva. No modo solo ela também pode ser ajustada
 na tela de criação.
 
-## Atributos e loot
+## Atributos
 
 `attributes.json` configura os quatro atributos de ferimento e sangramento por
 item equipado e por entidade. IDs podem ser itens ou entidades do jogo ou tags
@@ -73,12 +73,4 @@ com prefixo `#`. Um ponto de resistência reduz a chance em um ponto percentual.
 A penetração do atacante remove pontos da resistência correspondente até zero.
 A rolagem do sangramento só acontece se o golpe abrir ferida.
 
-`loot.json` controla os baús e os remanescentes médico e bombeiro. Os pesos
-originais dos itens não médicos contam como resultados vazios nas novas
-rolagens, que são somadas ao loot já existente. Também há um pool raro com
-amoxicilina, seringa e bolsas vazias, além da caixa médica dedicada.
-Onde outra tabela de loot fornece o mesmo ID, ela tem prioridade sobre o
-datapack de fallback do mod.
-
-Pra testar a caixa, use `/loot give @s loot hiki_medical:chests/medical_supplies`.
-As chaves `chest_loot_enabled` e `remnants.enabled` controlam as duas fontes.
+As tabelas dos baús e os drops dos remanescentes são configurados no modpack.

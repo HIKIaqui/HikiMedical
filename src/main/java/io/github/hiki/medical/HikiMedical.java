@@ -73,7 +73,6 @@ public final class HikiMedical {
         var medical = new InjurySystem(injuries, treatments, new InfectionSystem(infection));
         var items = new MedicalItems(medical, treatments);
         new MedicalAttributes(configDirectory.resolve("attributes.json"), modBus, gameBus);
-        new MedicalLoot(configDirectory.resolve("loot.json"), modBus, gameBus);
         gameBus.addListener(worldRules::applyToNewWorld);
         gameBus.addListener(EventPriority.LOWEST, HikiMedical::hideMedicalParticles);
         gameBus.addListener(medical::afterDamage);

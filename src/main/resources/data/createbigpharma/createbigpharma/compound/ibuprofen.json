@@ -1,0 +1,31 @@
+{
+  "display_name": "Ibuprofen",
+  "category": "analgesic",
+  "color": "#E8935A",
+  "half_life_ticks": 3000,
+  "absorption_ticks": 260,
+  "overdose_threshold": 2.8,
+  "tolerance_rate": 0.06,
+  "effects": [
+    {
+      "effect": "hiki_medical:recovery",
+      "amplifier": 1,
+      "min_concentration": 0.25,
+      "duration": 60
+    }
+  ],
+  "side_effects": [
+    {
+      "effect": "minecraft:hunger",
+      "chance_per_minute": 0.5,
+      "min_concentration": 0.4,
+      "duration": 300
+    },
+    {
+      "effect": "minecraft:nausea",
+      "chance_per_minute": 0.2,
+      "min_concentration": 0.8,
+      "duration": 160
+    }
+  ]
+}

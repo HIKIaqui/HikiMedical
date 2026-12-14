@@ -1,0 +1,31 @@
+{
+  "display_name": "Aspirin",
+  "category": "analgesic",
+  "color": "#F4F4F8",
+  "half_life_ticks": 1800,
+  "absorption_ticks": 200,
+  "overdose_threshold": 3.0,
+  "tolerance_rate": 0.05,
+  "effects": [
+    {
+      "effect": "hiki_medical:recovery",
+      "amplifier": 3,
+      "min_concentration": 0.3,
+      "duration": 60
+    },
+    {
+      "effect": "hiki_medical:impaired_clotting",
+      "amplifier": 0,
+      "min_concentration": 0.25,
+      "duration": 60
+    }
+  ],
+  "side_effects": [
+    {
+      "effect": "minecraft:hunger",
+      "chance_per_minute": 0.4,
+      "min_concentration": 0.5,
+      "duration": 300
+    }
+  ]
+}

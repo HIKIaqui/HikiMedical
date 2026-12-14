@@ -1,0 +1,20 @@
+{
+  "name": "item.hikimedical.blood_bag_y",
+  "base_item": "lrtactical:consumable",
+  "data": {
+    "use_duration": 93,
+    "cooldown": 20,
+    "cooldown_category": "lrtactical:medical",
+    "stack_size": 4,
+    "max_durability": 0,
+    "durability_damage": 1,
+    "draw_time": 5,
+    "put_away_time": 8,
+    "heal": 6,
+    "food": 0,
+    "saturation": 0.6,
+    "use_mode": "toggle",
+    "effects": [],
+    "remove_effects": []
+  }
+}

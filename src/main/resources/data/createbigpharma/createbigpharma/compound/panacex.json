@@ -1,0 +1,28 @@
+{
+  "display_name": "Panacex",
+  "category": "antibiotic",
+  "color": "#F5D547",
+  "half_life_ticks": 850,
+  "absorption_ticks": 90,
+  "overdose_threshold": 5.0,
+  "tolerance_rate": 0.02,
+  "addiction_rate": 0.0,
+  "effects": [
+    {
+      "effect": "createbigpharma:antibiotic_action",
+      "amplifier": 1,
+      "min_concentration": 0.32,
+      "duration": 45
+    },
+    {
+      "effect": "createbigpharma:antihistamine_action",
+      "min_concentration": 0.2,
+      "duration": 120
+    },
+    {
+      "effect": "minecraft:regeneration",
+      "min_concentration": 0.4
+    }
+  ],
+  "side_effects": []
+}

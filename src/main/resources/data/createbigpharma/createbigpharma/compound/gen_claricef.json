@@ -1,0 +1,26 @@
+{
+  "display_name": "Claricef",
+  "category": "antibiotic",
+  "color": "#E03A5A",
+  "half_life_ticks": 430,
+  "absorption_ticks": 75,
+  "overdose_threshold": 3.2,
+  "tolerance_rate": 0.1,
+  "addiction_rate": 0.0,
+  "effects": [
+    {
+      "effect": "createbigpharma:antibiotic_action",
+      "amplifier": 2,
+      "min_concentration": 0.45,
+      "duration": 45
+    }
+  ],
+  "side_effects": [
+    {
+      "effect": "minecraft:nausea",
+      "chance_per_minute": 0.3,
+      "min_concentration": 0.4,
+      "duration": 240
+    }
+  ]
+}

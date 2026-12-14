@@ -1,0 +1,14 @@
+{
+  "heartbeat": {
+    "subtitle": "subtitles.hiki_medical.heartbeat",
+    "sounds": [
+      "hiki_medical:heartbeat"
+    ]
+  },
+  "vomit": {
+    "subtitle": "subtitles.hiki_medical.vomit",
+    "sounds": [
+      "hiki_medical:vomit"
+    ]
+  }
+}

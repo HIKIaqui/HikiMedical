@@ -1,0 +1,19 @@
+{
+  "display_name": "Antiemetic",
+  "category": "antiemetic",
+  "color": "#89B7A2",
+  "half_life_ticks": 800,
+  "absorption_ticks": 140,
+  "overdose_threshold": 3.5,
+  "tolerance_rate": 0.02,
+  "addiction_rate": 0,
+  "effects": [
+    {
+      "effect": "hiki_medical:antiemetic_action",
+      "amplifier": 1,
+      "min_concentration": 0.35,
+      "duration": 45
+    }
+  ],
+  "side_effects": []
+}

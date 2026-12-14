@@ -1,0 +1,20 @@
+{
+  "name": "item.hikimedical.antiseptic",
+  "base_item": "lrtactical:consumable",
+  "data": {
+    "use_duration": 82,
+    "cooldown": 20,
+    "cooldown_category": "hikimedical:treatments",
+    "stack_size": 1,
+    "max_durability": 8,
+    "durability_damage": 1,
+    "draw_time": 13,
+    "put_away_time": 6,
+    "heal": 0,
+    "food": 0,
+    "saturation": 0,
+    "use_mode": "toggle",
+    "effects": [],
+    "remove_effects": []
+  }
+}

@@ -10,5 +10,9 @@
   "blood_regeneration_per_second": 0.025,
   "regenerate_above_food_level": 16,
   "fatal_at_zero_blood": true,
-  "bandaged_bleed_divisor": 4.0
+  "bandaged_bleed_divisor": 4.0,
+  "anemia_below_blood": 50,
+  "severe_anemia_at_or_below_blood": 25,
+  "anemia_movement_penalty": 0.15,
+  "severe_anemia_movement_penalty": 0.35
 }

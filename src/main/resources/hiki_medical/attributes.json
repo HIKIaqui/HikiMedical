@@ -1,0 +1,14 @@
+{
+  "gear": [
+    { "selector": "minecraft:leather_chestplate", "slot": "chest", "stats": { "bleed_resistance": 8 } },
+    { "selector": "minecraft:chainmail_chestplate", "slot": "chest", "stats": { "bleed_resistance": 10 } },
+    { "selector": "minecraft:iron_chestplate", "slot": "chest", "stats": { "bleed_resistance": 15 } },
+    { "selector": "minecraft:diamond_chestplate", "slot": "chest", "stats": { "bleed_resistance": 18, "wound_resistance": 5 } },
+    { "selector": "minecraft:netherite_chestplate", "slot": "chest", "stats": { "bleed_resistance": 22, "wound_resistance": 8 } }
+  ],
+  "entities": {
+    "minecraft:husk": { "bleed_penetration": 10 },
+    "minecraft:bogged": { "bleed_penetration": 15 },
+    "minecraft:ravager": { "wound_penetration": 10 }
+  }
+}

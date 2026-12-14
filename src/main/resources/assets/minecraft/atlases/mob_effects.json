@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/regeneration",
+      "sprite": "hiki_medical:recovery"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/slowness",
+      "sprite": "hiki_medical:lethargy"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/weakness",
+      "sprite": "hiki_medical:asthenia"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/mining_fatigue",
+      "sprite": "hiki_medical:tremors"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:mob_effect/wither",
+      "sprite": "hiki_medical:impaired_clotting"
+    }
+  ]
+}

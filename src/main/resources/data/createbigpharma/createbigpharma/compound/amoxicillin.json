@@ -1,0 +1,25 @@
+{
+  "display_name": "Amoxicillin",
+  "category": "antibiotic",
+  "color": "#E86BA0",
+  "half_life_ticks": 1200,
+  "absorption_ticks": 240,
+  "overdose_threshold": 3.5,
+  "tolerance_rate": 0.02,
+  "effects": [
+    {
+      "effect": "createbigpharma:antibiotic_action",
+      "amplifier": 0,
+      "min_concentration": 0.35,
+      "duration": 45
+    }
+  ],
+  "side_effects": [
+    {
+      "effect": "minecraft:nausea",
+      "chance_per_minute": 0.3,
+      "min_concentration": 0.5,
+      "duration": 160
+    }
+  ]
+}

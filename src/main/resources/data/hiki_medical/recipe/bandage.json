@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "marbledsfirstaid:cloth"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "marbledsfirstaid:cloth"
+    },
+    {
+      "item": "marbledsfirstaid:cloth"
+    },
+    {
+      "item": "marbledsfirstaid:cloth"
+    }
+  ],
+  "result": {
+    "id": "lrtactical:consumable",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "ConsumableId": "hikimedical:bandage"
+      }
+    }
+  }
+}

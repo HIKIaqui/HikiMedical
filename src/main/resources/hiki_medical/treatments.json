@@ -1,0 +1,35 @@
+{
+  "bandage_id": "hikimedical:bandage",
+  "antiseptic_id": "hikimedical:antiseptic",
+  "blood_bag_y_id": "hikimedical:blood_bag_y",
+  "blood_bag_z_id": "hikimedical:blood_bag_z",
+  "bandage_healing_factor": 0.8,
+  "bandage_bleed_time_factor": 0.5,
+  "clotting_extra_duration_per_level": 0.35,
+  "clotting_extra_loss_per_level": 0.35,
+  "antiseptic_requires_dirt": false,
+  "bag_blood": 20.0,
+  "reaction_blood_loss": 10.0,
+  "reaction_ticks": 1200,
+  "reaction_movement_penalty": 0.25,
+  "action_cooldown_ticks": 20,
+  "dirt_on_block_chance": 0.05,
+  "dirt_on_enemy_hit_chance": 1.0,
+  "dirty_enemy_types": [
+    "minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager",
+    "minecraft:skeleton", "minecraft:stray", "minecraft:bogged", "minecraft:spider",
+    "minecraft:cave_spider", "minecraft:pillager"
+  ],
+  "dirty_wound_ticks": 6000,
+  "wash_ticks": 100,
+  "blocked_recipe_outputs": [
+    "marbledsfirstaid:bandaid", "marbledsfirstaid:bandages", "marbledsfirstaid:bandaid_box"
+  ],
+  "doses": {
+    "hikimedical:antibiotic": { "compound": "createbigpharma:amoxicillin", "amount": 1, "purity": 1, "release": 1 },
+    "hikimedical:aspirin": { "compound": "createbigpharma:aspirin", "amount": 1, "purity": 1, "release": 1 },
+    "hikimedical:ibuprofen": { "compound": "createbigpharma:ibuprofen", "amount": 1, "purity": 1, "release": 1 },
+    "hikimedical:morphine": { "compound": "createbigpharma:morphine", "amount": 1, "purity": 1, "release": 1 },
+    "hikimedical:paracetamol": { "compound": "createbigpharma:paracetamol", "amount": 1, "purity": 1, "release": 1 }
+  }
+}

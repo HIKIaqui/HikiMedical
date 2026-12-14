@@ -1,0 +1,58 @@
+{
+  "display_name": "Morphine",
+  "category": "opioid",
+  "color": "#DCE3E8",
+  "half_life_ticks": 900,
+  "absorption_ticks": 80,
+  "overdose_threshold": 2.2,
+  "tolerance_rate": 0.2,
+  "addiction_rate": 0.3,
+  "effects": [
+    {
+      "effect": "hiki_medical:recovery",
+      "amplifier": 9,
+      "min_concentration": 0.3,
+      "duration": 60
+    },
+    {
+      "effect": "minecraft:resistance",
+      "amplifier": 1,
+      "min_concentration": 0.3,
+      "duration": 60
+    },
+    {
+      "effect": "hiki_medical:lethargy",
+      "amplifier": 0,
+      "min_concentration": 0.25,
+      "duration": 60
+    }
+  ],
+  "side_effects": [
+    {
+      "effect": "minecraft:nausea",
+      "chance_per_minute": 0.8,
+      "min_concentration": 0.4,
+      "duration": 200
+    }
+  ],
+  "crash_effects": [
+    {
+      "effect": "minecraft:weakness",
+      "amplifier": 0,
+      "duration": 300
+    },
+    {
+      "effect": "hiki_medical:tremors",
+      "amplifier": 2,
+      "min_concentration": 0.0,
+      "duration": 200
+    },
+    {
+      "effect": "hiki_medical:lethargy",
+      "amplifier": 1,
+      "min_concentration": 0.25,
+      "duration": 200
+    }
+  ],
+  "visual": "opioid_haze"
+}

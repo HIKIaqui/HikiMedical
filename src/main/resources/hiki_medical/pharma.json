@@ -1,0 +1,11 @@
+{
+  "recovery_heal_amount": 1,
+  "recovery_base_interval_seconds": 10,
+  "recovery_seconds_faster_per_level": 1,
+  "recovery_minimum_interval_seconds": 1,
+  "lethargy_stamina_recovery_per_level": -0.5,
+  "asthenia_max_stamina_per_level": -5,
+  "tremors_horizontal_recoil_per_level": 0.5,
+  "tremors_vertical_recoil_per_level": 0.5,
+  "tremors_hip_fire_accuracy_per_level": -0.1
+}

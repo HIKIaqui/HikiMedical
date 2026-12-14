@@ -1,0 +1,38 @@
+{
+  "display_name": "Bactimycin",
+  "category": "antibiotic",
+  "color": "#E0709D",
+  "half_life_ticks": 950,
+  "absorption_ticks": 210,
+  "overdose_threshold": 2.8,
+  "tolerance_rate": 0.1,
+  "addiction_rate": 0.0,
+  "effects": [
+    {
+      "effect": "createbigpharma:antibiotic_action",
+      "amplifier": 0,
+      "min_concentration": 0.33,
+      "duration": 45
+    },
+    {
+      "effect": "createbigpharma:antibiotic_action",
+      "amplifier": 1,
+      "min_concentration": 0.53,
+      "duration": 45
+    }
+  ],
+  "side_effects": [
+    {
+      "effect": "minecraft:nausea",
+      "chance_per_minute": 0.3,
+      "min_concentration": 0.4,
+      "duration": 240
+    },
+    {
+      "effect": "minecraft:nausea",
+      "chance_per_minute": 0.4,
+      "min_concentration": 0.5,
+      "duration": 200
+    }
+  ]
+}

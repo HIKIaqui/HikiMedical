@@ -1,0 +1,972 @@
+{
+  "attributes.json": {
+    "gear": [
+      { "selector": "minecraft:leather_chestplate", "slot": "chest", "stats": { "bleed_resistance": 8 } },
+      { "selector": "minecraft:chainmail_chestplate", "slot": "chest", "stats": { "bleed_resistance": 10 } },
+      { "selector": "minecraft:iron_chestplate", "slot": "chest", "stats": { "bleed_resistance": 15 } },
+      { "selector": "minecraft:diamond_chestplate", "slot": "chest", "stats": { "bleed_resistance": 18, "wound_resistance": 5 } },
+      { "selector": "minecraft:netherite_chestplate", "slot": "chest", "stats": { "bleed_resistance": 22, "wound_resistance": 8 } }
+    ],
+    "entities": {
+      "minecraft:husk": { "bleed_penetration": 10 },
+      "minecraft:bogged": { "bleed_penetration": 15 },
+      "minecraft:ravager": { "wound_penetration": 10 }
+    }
+  },
+  "client.json": {
+    "presyncope_blackout_ticks": 12
+  },
+  "infection.json": {
+    "maximum_seconds": 900,
+    "initial_fraction": 0.75,
+    "severe_fraction": 0.5,
+    "recovery_fraction": 0.25,
+    "infection_movement_penalty": 0.1,
+    "severe_infection_movement_penalty": 0.25,
+    "seconds_per_antibiotic_level": 5,
+    "use_concentration_level_bonus": false,
+    "stack_antibiotics": false,
+    "compounds": [
+      "createbigpharma:amoxicillin",
+      "createbigpharma:penicillin",
+      "createbigpharma:gen_bactimycin",
+      "createbigpharma:panacex",
+      "createbigpharma:gen_claricef"
+    ],
+    "super_antibiotics": ["createbigpharma:panacex"],
+    "guaranteed_resistant": 1,
+    "guaranteed_vulnerable": 1,
+    "extra_rolls": 0,
+    "extra_resistance_chance": 0.5
+  },
+  "injuries.json": {
+    "wound_duration_ticks": 6000,
+    "bleed_duration_ticks": 2400,
+    "wound_chance": 0.65,
+    "bleed_chance": 0.65,
+    "minimum_hit_damage": 2.0,
+    "bleed_excess_damage_thresholds": [4.0, 10.0],
+    "blood_loss_per_second": [0.24, 0.8, 2.4],
+    "minimum_blood_loss": 0.08,
+    "blood_regeneration_per_second": 0.025,
+    "regenerate_above_food_level": 16,
+    "fatal_at_zero_blood": true,
+    "bandaged_bleed_divisor": 4.0,
+    "anemia_below_blood": 50,
+    "severe_anemia_at_or_below_blood": 25,
+    "anemia_movement_penalty": 0.15,
+    "severe_anemia_movement_penalty": 0.35
+  },
+  "loot.json": {
+    "chest_loot_enabled": true,
+    "pools": {
+      "low_city_chest_common": {
+        "empty_weight": 51,
+        "entries": [
+          {
+            "weight": 8,
+            "supply": {
+              "item": "marbledsfirstaid:cloth",
+              "min": 1,
+              "max": 2
+            }
+          }
+        ]
+      },
+      "low_city_chest_uncommon": {
+        "empty_weight": 59,
+        "entries": [
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:bandage",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:ibuprofen",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:paracetamol",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 4,
+            "supply": {
+              "consumable": "hikimedical:antiseptic",
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      "lostcity_special": {
+        "empty_weight": 82,
+        "entries": [
+          {
+            "weight": 5,
+            "supply": {
+              "consumable": "hikimedical:paracetamol",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:antiseptic",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:blood_bag_z",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:blood_bag_y",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 5,
+            "supply": {
+              "consumable": "hikimedical:morphine",
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      "low_city_barrel_common": {
+        "empty_weight": 51,
+        "entries": [
+          {
+            "weight": 8,
+            "supply": {
+              "item": "marbledsfirstaid:cloth",
+              "min": 1,
+              "max": 2
+            }
+          }
+        ]
+      },
+      "low_city_barrel_uncommon": {
+        "empty_weight": 56,
+        "entries": [
+          {
+            "weight": 6,
+            "supply": {
+              "consumable": "hikimedical:bandage",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:ibuprofen",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:paracetamol",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:antiseptic",
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      "low_city_basket_common": {
+        "empty_weight": 51,
+        "entries": [
+          {
+            "weight": 8,
+            "supply": {
+              "item": "marbledsfirstaid:cloth",
+              "min": 1,
+              "max": 2
+            }
+          }
+        ]
+      },
+      "low_city_basket_uncommon": {
+        "empty_weight": 6,
+        "entries": [
+          {
+            "weight": 1,
+            "supply": {
+              "consumable": "hikimedical:bandage",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:ibuprofen",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 1,
+            "supply": {
+              "consumable": "hikimedical:paracetamol",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 3,
+            "supply": {
+              "consumable": "hikimedical:aspirin",
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      "lostcity_tier2": {
+        "empty_weight": 16,
+        "entries": [
+          {
+            "weight": 5,
+            "supply": {
+              "consumable": "hikimedical:paracetamol",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:antiseptic",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:blood_bag_z",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:blood_bag_y",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 5,
+            "supply": {
+              "consumable": "hikimedical:morphine",
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      "lostcity_tier3": {
+        "empty_weight": 22,
+        "entries": [
+          {
+            "weight": 5,
+            "supply": {
+              "consumable": "hikimedical:paracetamol",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:antiseptic",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:blood_bag_z",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 7,
+            "supply": {
+              "consumable": "hikimedical:blood_bag_y",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 5,
+            "supply": {
+              "consumable": "hikimedical:morphine",
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      "medical_tools": {
+        "empty_weight": 12,
+        "entries": [
+          {
+            "weight": 3,
+            "supply": {
+              "consumable": "hikimedical:antibiotic",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 3,
+            "supply": {
+              "item": "hiki_medical:empty_blood_bag",
+              "min": 1,
+              "max": 2
+            }
+          },
+          {
+            "weight": 1,
+            "supply": {
+              "item": "hiki_medical:syringe",
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      "medical_crate": {
+        "empty_weight": 0,
+        "entries": [
+          {
+            "weight": 6,
+            "supply": {
+              "consumable": "hikimedical:bandage",
+              "min": 1,
+              "max": 3
+            }
+          },
+          {
+            "weight": 3,
+            "supply": {
+              "consumable": "hikimedical:antiseptic",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:paracetamol",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:ibuprofen",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:blood_bag_y",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 2,
+            "supply": {
+              "consumable": "hikimedical:blood_bag_z",
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      },
+      "medical_crate_tools": {
+        "empty_weight": 0,
+        "entries": [
+          {
+            "weight": 3,
+            "supply": {
+              "consumable": "hikimedical:antibiotic",
+              "min": 1,
+              "max": 1
+            }
+          },
+          {
+            "weight": 3,
+            "supply": {
+              "item": "hiki_medical:empty_blood_bag",
+              "min": 1,
+              "max": 2
+            }
+          },
+          {
+            "weight": 1,
+            "supply": {
+              "item": "hiki_medical:syringe",
+              "min": 1,
+              "max": 1
+            }
+          }
+        ]
+      }
+    },
+    "tables": {
+      "hiki:chests/standard_chest": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 7,
+          "max": 9
+        },
+        {
+          "pool": "low_city_chest_uncommon",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "pool": "lostcity_special",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "hiki:chests/standard_barrel": [
+        {
+          "pool": "low_city_barrel_common",
+          "min": 5,
+          "max": 8
+        },
+        {
+          "pool": "low_city_barrel_uncommon",
+          "min": 1,
+          "max": 3
+        }
+      ],
+      "hiki:chests/standard_basket": [
+        {
+          "pool": "low_city_basket_common",
+          "min": 5,
+          "max": 8
+        },
+        {
+          "pool": "low_city_basket_uncommon",
+          "min": 1,
+          "max": 3
+        }
+      ],
+      "lostcities:chests/lostcitychest": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 7,
+          "max": 9
+        },
+        {
+          "pool": "low_city_chest_uncommon",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "pool": "lostcity_special",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "lcmt:chests/shopping_valuables": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 7,
+          "max": 9
+        },
+        {
+          "pool": "low_city_chest_uncommon",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "pool": "lostcity_special",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "lcmt:chests/shopping_vending_machine": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 7,
+          "max": 9
+        },
+        {
+          "pool": "low_city_chest_uncommon",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "pool": "lostcity_special",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "lcmt:chests/town_office_supplies": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 7,
+          "max": 9
+        },
+        {
+          "pool": "low_city_chest_uncommon",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "pool": "lostcity_special",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "lostcities:chests/raildungeonchest": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 7,
+          "max": 9
+        },
+        {
+          "pool": "low_city_chest_uncommon",
+          "min": 3,
+          "max": 5
+        },
+        {
+          "pool": "lostcity_special",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "big_lost_city:chests/tier_1": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 5,
+          "max": 7
+        },
+        {
+          "pool": "low_city_chest_uncommon",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "pool": "lostcity_special",
+          "min": 0,
+          "max": 1
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "big_lost_city:chests/tier_2": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 7,
+          "max": 9
+        },
+        {
+          "pool": "low_city_chest_uncommon",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "pool": "lostcity_special",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "big_lost_city:chests/tier_3": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 4,
+          "max": 6
+        },
+        {
+          "pool": "lostcity_tier2",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "big_lost_city:chests/tier_4": [
+        {
+          "pool": "low_city_chest_common",
+          "min": 3,
+          "max": 5
+        },
+        {
+          "pool": "lostcity_tier3",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "pool": "medical_tools",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "hiki_medical:chests/medical_supplies": [
+        {
+          "pool": "medical_crate",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "pool": "medical_crate_tools",
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "remnants": {
+      "enabled": true,
+      "roll_chance": 0.05,
+      "other_weight": 131,
+      "profiles": {
+        "medic": {
+          "weight": 22,
+          "equipment": {
+            "chest": {
+              "item": "faz_roleplay_plus:doctor_outfit_chestplate",
+              "min": 1,
+              "max": 1
+            },
+            "legs": {
+              "item": "faz_roleplay_plus:doctor_outfit_leggings",
+              "min": 1,
+              "max": 1
+            },
+            "feet": {
+              "item": "selfexpression_slim:researcher_boots",
+              "min": 1,
+              "max": 1
+            },
+            "mainhand": {
+              "consumable": "hikimedical:bandage",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "drops": [
+            {
+              "chance": 1.0,
+              "supply": {
+                "consumable": "hikimedical:bandage",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "chance": 0.2,
+              "supply": {
+                "consumable": "hikimedical:antiseptic",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.1,
+              "supply": {
+                "consumable": "hikimedical:aspirin",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.1,
+              "supply": {
+                "consumable": "hikimedical:ibuprofen",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.1,
+              "supply": {
+                "consumable": "hikimedical:paracetamol",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.1,
+              "supply": {
+                "consumable": "hikimedical:blood_bag_y",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.1,
+              "supply": {
+                "consumable": "hikimedical:blood_bag_z",
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        },
+        "firefighter": {
+          "weight": 18,
+          "equipment": {
+            "head": {
+              "item": "faz_roleplay_plus:firefighter_suit_helmet",
+              "min": 1,
+              "max": 1
+            },
+            "chest": {
+              "item": "faz_roleplay_plus:firefighter_suit_chestplate",
+              "min": 1,
+              "max": 1
+            },
+            "legs": {
+              "item": "faz_roleplay_plus:firefighter_suit_leggings",
+              "min": 1,
+              "max": 1
+            },
+            "feet": {
+              "item": "selfexpression:ceraplay_2004_boots",
+              "min": 1,
+              "max": 1
+            },
+            "mainhand": {
+              "item": "faz_roleplay_plus:fireman_axe",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "drops": [
+            {
+              "chance": 1.0,
+              "supply": {
+                "consumable": "hikimedical:bandage",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "chance": 0.025,
+              "supply": {
+                "consumable": "hikimedical:antiseptic",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.025,
+              "supply": {
+                "consumable": "hikimedical:aspirin",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.025,
+              "supply": {
+                "consumable": "hikimedical:ibuprofen",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.025,
+              "supply": {
+                "consumable": "hikimedical:paracetamol",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.025,
+              "supply": {
+                "consumable": "hikimedical:blood_bag_y",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "chance": 0.025,
+              "supply": {
+                "consumable": "hikimedical:blood_bag_z",
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pharma.json": {
+    "recovery_heal_amount": 1,
+    "recovery_base_interval_seconds": 10,
+    "recovery_seconds_faster_per_level": 1,
+    "recovery_minimum_interval_seconds": 1,
+    "lethargy_stamina_recovery_per_level": -0.5,
+    "asthenia_max_stamina_per_level": -5,
+    "tremors_horizontal_recoil_per_level": 0.5,
+    "tremors_vertical_recoil_per_level": 0.5,
+    "tremors_hip_fire_accuracy_per_level": -0.1
+  },
+  "symptoms.json": {
+    "conditions": {
+      "hiki_medical:anemia": [
+        { "symptom": "presyncope", "level": 1, "stamina_at_most": 0.25 }
+      ],
+      "hiki_medical:severe_anemia": [
+        { "symptom": "presyncope", "level": 2 }
+      ],
+      "hiki_medical:severe_infection": [
+        { "symptom": "fever", "level": 1 },
+        { "symptom": "chills", "level": 1 },
+        { "symptom": "rapid_heartbeat", "level": 1 },
+        { "symptom": "fever", "level": 2, "infection_timer_at_most": 0.25 },
+        { "symptom": "rapid_heartbeat", "level": 2, "infection_timer_at_most": 0.25 },
+        { "symptom": "presyncope", "level": 1, "infection_timer_at_most": 0.25 },
+        { "symptom": "nausea", "level": 1, "infection_timer_at_most": 0.25 }
+      ]
+    },
+    "nausea_start_seconds": 30,
+    "nausea_maximum_seconds": 90,
+    "nausea_repeat_delay_seconds": 45,
+    "antiemetic_base_seconds": 1,
+    "antiemetic_extra_seconds_per_level": 2,
+    "vomit_food_loss": 4,
+    "vomit_hydration_loss": 5,
+    "vomit_puddle_seconds": 120
+  },
+  "treatments.json": {
+    "bandage_id": "hikimedical:bandage",
+    "antiseptic_id": "hikimedical:antiseptic",
+    "blood_bag_y_id": "hikimedical:blood_bag_y",
+    "blood_bag_z_id": "hikimedical:blood_bag_z",
+    "bandage_healing_factor": 0.8,
+    "bandage_bleed_time_factor": 0.5,
+    "clotting_extra_duration_per_level": 0.35,
+    "clotting_extra_loss_per_level": 0.35,
+    "antiseptic_requires_dirt": false,
+    "bag_blood": 20.0,
+    "reaction_blood_loss": 10.0,
+    "reaction_ticks": 1200,
+    "reaction_movement_penalty": 0.25,
+    "action_cooldown_ticks": 20,
+    "dirt_on_block_chance": 0.05,
+    "dirt_on_enemy_hit_chance": 1.0,
+    "dirty_enemy_types": [
+      "minecraft:zombie", "minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager",
+      "minecraft:skeleton", "minecraft:stray", "minecraft:bogged", "minecraft:spider",
+      "minecraft:cave_spider", "minecraft:pillager"
+    ],
+    "dirty_wound_ticks": 6000,
+    "wash_ticks": 100,
+    "blocked_recipe_outputs": [
+      "marbledsfirstaid:bandaid", "marbledsfirstaid:bandages", "marbledsfirstaid:bandaid_box"
+    ],
+    "doses": {
+      "hikimedical:antibiotic": { "compound": "createbigpharma:amoxicillin", "amount": 1, "purity": 1, "release": 1 },
+      "hikimedical:aspirin": { "compound": "createbigpharma:aspirin", "amount": 1, "purity": 1, "release": 1 },
+      "hikimedical:ibuprofen": { "compound": "createbigpharma:ibuprofen", "amount": 1, "purity": 1, "release": 1 },
+      "hikimedical:morphine": { "compound": "createbigpharma:morphine", "amount": 1, "purity": 1, "release": 1 },
+      "hikimedical:paracetamol": { "compound": "createbigpharma:paracetamol", "amount": 1, "purity": 1, "release": 1 }
+    },
+    "antibiotic_doses": {
+      "hikimedical:penicillin": { "compound": "createbigpharma:penicillin", "amount": 1, "purity": 1, "release": 1 },
+      "hikimedical:bactimycin": { "compound": "createbigpharma:gen_bactimycin", "amount": 1, "purity": 1, "release": 1 },
+      "hikimedical:panacex": { "compound": "createbigpharma:panacex", "amount": 1, "purity": 1, "release": 1 },
+      "hikimedical:claricef": { "compound": "createbigpharma:gen_claricef", "amount": 1, "purity": 1, "release": 1 }
+    },
+    "supportive_doses": {
+      "hikimedical:antiemetic": { "compound": "hiki_medical:antiemetic", "amount": 1, "purity": 1, "release": 1 }
+    }
+  },
+  "world.json": {
+    "disable_food_regeneration_by_default": true
+  }
+}

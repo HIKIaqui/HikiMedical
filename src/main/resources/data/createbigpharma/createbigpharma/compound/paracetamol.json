@@ -1,0 +1,18 @@
+{
+  "display_name": "Paracetamol",
+  "category": "analgesic",
+  "color": "#F2F2F2",
+  "half_life_ticks": 1200,
+  "absorption_ticks": 120,
+  "overdose_threshold": 1.8,
+  "tolerance_rate": 0.04,
+  "effects": [
+    {
+      "effect": "hiki_medical:recovery",
+      "amplifier": 4,
+      "min_concentration": 0.3,
+      "duration": 60
+    }
+  ],
+  "side_effects": []
+}

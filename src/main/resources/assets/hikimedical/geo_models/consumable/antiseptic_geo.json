@@ -1,0 +1,130 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 16,
+				"texture_height": 16,
+				"visible_bounds_width": 4,
+				"visible_bounds_height": 3,
+				"visible_bounds_offset": [0, 0.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [-6, 11, 8]
+				},
+				{
+					"name": "mag_and_lefthand",
+					"parent": "root",
+					"pivot": [-6, 11, 8]
+				},
+				{
+					"name": "lefthand",
+					"parent": "mag_and_lefthand",
+					"pivot": [-6, 11, 8]
+				},
+				{
+					"name": "lefthand_pos",
+					"parent": "lefthand",
+					"pivot": [0, 0, 8],
+					"cubes": [
+						{
+							"origin": [-8, 0, 6],
+							"size": [4, 12, 4],
+							"uv": {
+								"north": {"uv": [3, 0], "uv_size": [2, 6]},
+								"east": {"uv": [3, 0], "uv_size": [2, 6]},
+								"south": {"uv": [3, 0], "uv_size": [2, 6]},
+								"west": {"uv": [3, 0], "uv_size": [2, 6]},
+								"up": {"uv": [5, 2], "uv_size": [-2, -2], "uv_rotation": 180},
+								"down": {"uv": [10, 6], "uv_size": [-2, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "gun_and_righthand",
+					"parent": "root",
+					"pivot": [6, 11, 8]
+				},
+				{
+					"name": "righthand",
+					"parent": "gun_and_righthand",
+					"pivot": [6, 11, 8]
+				},
+				{
+					"name": "righthand_pos",
+					"parent": "righthand",
+					"pivot": [0, 0, 8],
+					"cubes": [
+						{
+							"origin": [4, 0, 6],
+							"size": [4, 12, 4],
+							"uv": {
+								"north": {"uv": [3, 0], "uv_size": [2, 6]},
+								"east": {"uv": [3, 0], "uv_size": [2, 6]},
+								"south": {"uv": [3, 0], "uv_size": [2, 6]},
+								"west": {"uv": [3, 0], "uv_size": [2, 6]},
+								"up": {"uv": [5, 2], "uv_size": [-2, -2], "uv_rotation": 180},
+								"down": {"uv": [10, 2], "uv_size": [-2, -2]}
+							}
+						}
+					]
+				},
+				{
+					"name": "wine",
+					"parent": "gun_and_righthand",
+					"pivot": [0, 7, 0],
+					"cubes": [
+						{
+							"origin": [-1, 0, -2],
+							"size": [3, 6, 3],
+							"uv": {
+								"north": {"uv": [0, 3], "uv_size": [3, 7]},
+								"east": {"uv": [3, 3], "uv_size": [3, 7]},
+								"south": {"uv": [6, 3], "uv_size": [3, 7]},
+								"west": {"uv": [9, 3], "uv_size": [3, 7]},
+								"up": {"uv": [6, 3], "uv_size": [-3, -3]},
+								"down": {"uv": [9, 3], "uv_size": [-3, -3]}
+							}
+						}
+					]
+				},
+				{
+					"name": "winecap",
+					"parent": "wine",
+					"pivot": [6, 11, 8],
+					"cubes": [
+						{
+							"origin": [0, 6, -1],
+							"size": [1, 1, 1],
+							"uv": {
+								"north": {"uv": [12, 3], "uv_size": [1, 1]},
+								"east": {"uv": [13, 3], "uv_size": [1, 1]},
+								"south": {"uv": [14, 3], "uv_size": [1, 1]},
+								"west": {"uv": [15, 3], "uv_size": [1, 1]},
+								"up": {"uv": [15, 4], "uv_size": [-1, -1]},
+								"down": {"uv": [15, 1], "uv_size": [-1, -1]}
+							}
+						}
+					]
+				},
+				{
+					"name": "camera",
+					"pivot": [0, 10.575, 14]
+				},
+				{
+					"name": "view",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "idle_view",
+					"parent": "view",
+					"pivot": [0, 10.575, 14]
+				}
+			]
+		}
+	]
+}

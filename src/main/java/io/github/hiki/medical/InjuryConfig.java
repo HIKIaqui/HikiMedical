@@ -1,18 +1,6 @@
 package io.github.hiki.medical;
 
-import com.google.gson.FieldNamingPolicy;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonParser;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Objects;
 
 record InjuryConfig(
         int woundDurationTicks,
@@ -26,40 +14,17 @@ record InjuryConfig(
         double bloodRegenerationPerSecond,
         int regenerateAboveFoodLevel,
         boolean fatalAtZeroBlood,
-        double bandagedBleedDivisor
+        double bandagedBleedDivisor,
+        double anemiaBelowBlood,
+        double severeAnemiaAtOrBelowBlood,
+        double anemiaMovementPenalty,
+        double severeAnemiaMovementPenalty
 ) {
-    private static final Gson GSON = new GsonBuilder()
-            .setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES)
-            .create();
+    static final MedicalJson.Section<InjuryConfig> SECTION =
+            new MedicalJson.Section<>("injuries.json", InjuryConfig.class, InjuryConfig::validate);
 
     static InjuryConfig load(Path file) {
-        String defaultJson;
-        try (InputStream stream = Objects.requireNonNull(
-                InjuryConfig.class.getResourceAsStream("/hiki_medical/injuries.json"))) {
-            defaultJson = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
-        } catch (IOException error) {
-            throw new IllegalStateException("Cannot load Hiki Medical defaults", error);
-        }
-
-        JsonObject defaults = JsonParser.parseString(defaultJson).getAsJsonObject();
-        try {
-            if (Files.notExists(file)) {
-                Files.createDirectories(file.getParent());
-                Files.writeString(file, defaultJson);
-            }
-            JsonObject overrides = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
-            JsonObject merged = defaults.deepCopy();
-            overrides.entrySet().forEach(entry -> {
-                if (entry.getValue().isJsonNull()) {
-                    throw new IllegalArgumentException(entry.getKey() + " must have a value");
-                }
-                merged.add(entry.getKey(), entry.getValue());
-            });
-            return GSON.fromJson(merged, InjuryConfig.class).validate();
-        } catch (IOException | JsonParseException | IllegalStateException | IllegalArgumentException error) {
-            HikiMedical.LOGGER.error("Could not load {}. Using the bundled injury defaults. {}", file, error.toString());
-            return GSON.fromJson(defaults, InjuryConfig.class).validate();
-        }
+        return SECTION.load(file);
     }
 
     private InjuryConfig validate() {
@@ -82,6 +47,11 @@ record InjuryConfig(
         require(inRange(regenerateAboveFoodLevel, 0, 20), "regenerate_above_food_level must be between 0 and 20");
         require(Double.isFinite(bandagedBleedDivisor) && bandagedBleedDivisor >= 1,
                 "bandaged_bleed_divisor must be at least 1");
+        require(inRange(anemiaBelowBlood, 0, InjuryState.FULL_BLOOD)
+                        && inRange(severeAnemiaAtOrBelowBlood, 0, anemiaBelowBlood),
+                "invalid anemia thresholds");
+        require(inRange(anemiaMovementPenalty, 0, 1) && inRange(severeAnemiaMovementPenalty, 0, 1),
+                "invalid anemia movement penalties");
         return this;
     }
 

@@ -7,12 +7,12 @@ modId = "hiki_medical"
 version = "${mod_version}"
 displayName = "Hiki Medical"
 authors = "Hiki"
-description = "A survival medical system for Minecraft. This release introduces open wounds, bleeding, and blood loss."
+description = "A survival medical system for Minecraft. Adds wound care, bleeding, transfusions and animated medical supplies."
 
 [[dependencies.hiki_medical]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.1.218,21.2)"
+versionRange = "[21.1.233,21.2)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -27,5 +27,19 @@ side = "BOTH"
 modId = "createbigpharma"
 type = "required"
 versionRange = "[0.3.1-b,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.hiki_medical]]
+modId = "lrtactical"
+type = "required"
+versionRange = "[0.4.4,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.hiki_medical]]
+modId = "parcool"
+type = "required"
+versionRange = "[3.3.0.0,)"
 ordering = "AFTER"
 side = "BOTH"

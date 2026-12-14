@@ -1,0 +1,25 @@
+{
+  "display_name": "Penicillin",
+  "category": "antibiotic",
+  "color": "#C8E8A0",
+  "half_life_ticks": 2000,
+  "absorption_ticks": 680,
+  "overdose_threshold": 4.0,
+  "tolerance_rate": 0.02,
+  "effects": [
+    {
+      "effect": "createbigpharma:antibiotic_action",
+      "amplifier": 0,
+      "min_concentration": 0.33,
+      "duration": 45
+    }
+  ],
+  "side_effects": [
+    {
+      "effect": "minecraft:nausea",
+      "chance_per_minute": 0.25,
+      "min_concentration": 0.5,
+      "duration": 160
+    }
+  ]
+}

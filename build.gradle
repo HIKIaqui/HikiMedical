@@ -27,8 +27,11 @@ neoForge {
 }
 
 dependencies {
-    // Place Big Pharma and its dependencies from your Prism instance in libs/.
-    // Local development dependencies are never bundled in the published JAR.
+    // Use the matching jars from the Apocalypse instance. They stay outside the mod artifact.
+    def apiJars = fileTree(dir: 'libs', include: [
+        'LesRaisins-Tactical-Equipements*.jar', 'lrtactical*.jar', 'createbigpharma*.jar', 'tacz*.jar'
+    ])
+    compileOnly apiJars
     runtimeOnly fileTree(dir: 'libs', include: ['*.jar'])
 }
 

@@ -44,11 +44,7 @@ final class SymptomSystem {
             if (source == null) {
                 continue;
             }
-            var rules = config.conditions().get(source.location().toString());
-            if (rules == null) {
-                continue;
-            }
-            for (var rule : rules) {
+            for (var rule : config.rulesFor(source.location().toString())) {
                 if (rule.matches(stamina, infectionTimer)) {
                     levels.merge(rule.symptom(), rule.level(), Math::max);
                 }

@@ -23,9 +23,10 @@ import java.util.function.Supplier;
 
 final class MedicalConfigScreen extends Screen {
     private static final String PREFIX = "hiki_medical.config.";
-    private static final List<MedicalJson.Section<?>> GAMEPLAY = List.of(InjuryConfig.SECTION, InfectionConfig.SECTION,
+    private static final List<MedicalJson.Section<?>> GAMEPLAY = List.of(InjuryConfig.SECTION, FractureConfig.SECTION,
+            InfectionConfig.SECTION,
             SymptomConfig.SECTION, TreatmentConfig.SECTION, PharmaConfig.SECTION, MedicalAttributes.SECTION,
-            MedicalWorldRules.SECTION);
+            RadiationConfig.SECTION, MedicalWorldRules.SECTION);
     private final Screen parent;
     private final Path directory;
     private final Consumer<MedicalClientOptions> applyClientOptions;

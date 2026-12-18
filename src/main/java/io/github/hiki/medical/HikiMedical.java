@@ -31,6 +31,10 @@ public final class HikiMedical {
             EFFECTS.register("bleeding", InjuryEffect::new);
     static final DeferredHolder<MobEffect, MobEffect> BANDAGED =
             EFFECTS.register("bandaged_wound", InjuryEffect::new);
+    static final DeferredHolder<MobEffect, MobEffect> FRACTURE =
+            EFFECTS.register("fracture", InjuryEffect::new);
+    static final DeferredHolder<MobEffect, MobEffect> IMMOBILIZED_FRACTURE =
+            EFFECTS.register("immobilized_fracture", InjuryEffect::new);
     static final DeferredHolder<MobEffect, MobEffect> DIRTY =
             EFFECTS.register("dirty", InjuryEffect::new);
     static final DeferredHolder<MobEffect, MobEffect> DIRTY_WOUND =
@@ -45,6 +49,10 @@ public final class HikiMedical {
             EFFECTS.register("anemia", InjuryEffect::new);
     static final DeferredHolder<MobEffect, MobEffect> SEVERE_ANEMIA =
             EFFECTS.register("severe_anemia", InjuryEffect::new);
+    static final DeferredHolder<MobEffect, MobEffect> RADIATION_SICKNESS =
+            EFFECTS.register("radiation_sickness", InjuryEffect::new);
+    static final DeferredHolder<MobEffect, MobEffect> CRITICAL_RADIATION_SICKNESS =
+            EFFECTS.register("critical_radiation_sickness", InjuryEffect::new);
 
     public HikiMedical(IEventBus modBus, ModContainer container) {
         EFFECTS.register(modBus);
@@ -54,9 +62,11 @@ public final class HikiMedical {
         modBus.addListener(SilentHealthClamp::register);
         var configDirectory = FMLPaths.CONFIGDIR.get().resolve(MOD_ID);
         var injuries = InjuryConfig.load(configDirectory.resolve("injuries.json"));
+        var fractures = FractureConfig.SECTION.load(configDirectory.resolve("fractures.json"));
         var treatments = TreatmentConfig.load(configDirectory.resolve("treatments.json"));
         var infection = InfectionConfig.load(configDirectory.resolve("infection.json"));
         var symptoms = new SymptomSystem(SymptomConfig.load(configDirectory.resolve("symptoms.json")), infection);
+        var radiation = new RadiationSystem(RadiationConfig.SECTION.load(configDirectory.resolve("radiation.json")));
         var worldRules = MedicalWorldRules.load(configDirectory.resolve("world.json"));
         new PharmaEffects(PharmaConfig.load(configDirectory.resolve("pharma.json")), modBus);
         var gameBus = NeoForge.EVENT_BUS;
@@ -65,12 +75,12 @@ public final class HikiMedical {
             var presentation = SymptomPresentation.register(modBus, gameBus,
                     MedicalClientOptions.SECTION.load(configDirectory.resolve("client.json")));
             MedicalConfigScreen.register(container, configDirectory, presentation::setOptions);
-            MedicalTooltips.register(injuries, treatments, gameBus);
+            MedicalTooltips.register(injuries, treatments, fractures, gameBus);
             if (worldRules.disableFoodRegenerationByDefault()) {
                 MedicalWorldCreation.register(gameBus);
             }
         }
-        var medical = new InjurySystem(injuries, treatments, new InfectionSystem(infection));
+        var medical = new InjurySystem(injuries, treatments, new InfectionSystem(infection), fractures);
         var items = new MedicalItems(medical, treatments);
         new MedicalAttributes(configDirectory.resolve("attributes.json"), modBus, gameBus);
         gameBus.addListener(worldRules::applyToNewWorld);
@@ -78,15 +88,17 @@ public final class HikiMedical {
         gameBus.addListener(medical::afterDamage);
         gameBus.addListener(EventPriority.LOWEST, medical::onBlockBreak);
         gameBus.addListener(medical::onPlayerTick);
+        gameBus.addListener(EventPriority.LOW, radiation::onPlayerTick);
         gameBus.addListener(EventPriority.LOWEST, symptoms::onPlayerTick);
         gameBus.addListener(medical::onLogin);
         gameBus.addListener(medical::onClone);
         gameBus.addListener(medical::onRespawn);
         gameBus.addListener(items::onStart);
+        gameBus.addListener(items::onUseTick);
         gameBus.addListener(items::onRightClick);
         gameBus.addListener(items::onFinished);
         gameBus.addListener(items::onServerReload);
-        gameBus.addListener((RegisterCommandsEvent event) -> medical.registerCommands(event, items));
+        gameBus.addListener((RegisterCommandsEvent event) -> medical.registerCommands(event, items, radiation));
     }
 
     private static void hideMedicalParticles(EffectParticleModificationEvent event) {

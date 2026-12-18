@@ -31,8 +31,9 @@ final class MedicalAttributes {
     static final DeferredHolder<Attribute, Attribute> BLEED_RESISTANCE = register("bleed_resistance");
     static final DeferredHolder<Attribute, Attribute> WOUND_PENETRATION = register("wound_penetration");
     static final DeferredHolder<Attribute, Attribute> BLEED_PENETRATION = register("bleed_penetration");
+    static final DeferredHolder<Attribute, Attribute> RAD_RESISTANCE = register("rad_resistance");
     private static final List<DeferredHolder<Attribute, Attribute>> ALL =
-            List.of(WOUND_RESISTANCE, BLEED_RESISTANCE, WOUND_PENETRATION, BLEED_PENETRATION);
+            List.of(WOUND_RESISTANCE, BLEED_RESISTANCE, WOUND_PENETRATION, BLEED_PENETRATION, RAD_RESISTANCE);
     static final MedicalJson.Section<Settings> SECTION =
             new MedicalJson.Section<>("attributes.json", Settings.class, Settings::validate);
     private final Settings settings;
@@ -134,10 +135,11 @@ final class MedicalAttributes {
 
     private record GearRule(String selector, String slot, Stats stats) {}
 
-    private record Stats(double woundResistance, double bleedResistance, double woundPenetration, double bleedPenetration) {
+    private record Stats(double woundResistance, double bleedResistance, double woundPenetration,
+                         double bleedPenetration, double radResistance) {
         private boolean valid() {
             return validPoints(woundResistance) && validPoints(bleedResistance)
-                    && validPoints(woundPenetration) && validPoints(bleedPenetration);
+                    && validPoints(woundPenetration) && validPoints(bleedPenetration) && validPoints(radResistance);
         }
 
         private void forEach(java.util.function.BiConsumer<DeferredHolder<Attribute, Attribute>, Double> consumer) {
@@ -145,6 +147,7 @@ final class MedicalAttributes {
             if (bleedResistance > 0) consumer.accept(BLEED_RESISTANCE, bleedResistance);
             if (woundPenetration > 0) consumer.accept(WOUND_PENETRATION, woundPenetration);
             if (bleedPenetration > 0) consumer.accept(BLEED_PENETRATION, bleedPenetration);
+            if (radResistance > 0) consumer.accept(RAD_RESISTANCE, radResistance);
         }
     }
 

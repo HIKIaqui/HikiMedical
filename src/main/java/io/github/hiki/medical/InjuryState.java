@@ -61,6 +61,71 @@ final class InjuryState {
         startCooldown(config);
     }
 
+    int fractureTicks() {
+        return Math.max(0, data.getInt("fractureTicks"));
+    }
+
+    boolean splinted() {
+        return fractureTicks() > 0 && data.getBoolean("splintedFracture");
+    }
+
+    boolean canSplint() {
+        return fractureTicks() > 0 && !splinted();
+    }
+
+    void fracture(int duration, FractureConfig config) {
+        boolean keepSplint = splinted() && !config.reinjuryRemovesSplint();
+        if (keepSplint) {
+            duration = splintedDuration(duration, config.splintRecoveryFactor());
+        } else {
+            data.remove("splintedFracture");
+        }
+        data.putInt("fractureTicks", Math.max(fractureTicks(), duration));
+        data.remove("fractureSprintTicks");
+    }
+
+    boolean applySplint(double recoveryFactor) {
+        if (!canSplint()) {
+            return false;
+        }
+        data.putInt("fractureTicks", splintedDuration(fractureTicks(), recoveryFactor));
+        data.putBoolean("splintedFracture", true);
+        data.remove("fractureSprintTicks");
+        return true;
+    }
+
+    private static int splintedDuration(int ticks, double recoveryFactor) {
+        return Math.max(1, (int) Math.ceil(ticks * recoveryFactor));
+    }
+
+    boolean tickFracture() {
+        int ticks = fractureTicks();
+        if (ticks == 1) {
+            clearFracture();
+            return true;
+        }
+        if (ticks > 1) {
+            data.putInt("fractureTicks", ticks - 1);
+        }
+        return false;
+    }
+
+    boolean fractureSprintDamageDue(int intervalTicks) {
+        int elapsed = data.getInt("fractureSprintTicks");
+        if (elapsed >= intervalTicks - 1) {
+            data.remove("fractureSprintTicks");
+            return true;
+        }
+        data.putInt("fractureSprintTicks", elapsed + 1);
+        return false;
+    }
+
+    private void clearFracture() {
+        data.remove("fractureTicks");
+        data.remove("splintedFracture");
+        data.remove("fractureSprintTicks");
+    }
+
     boolean dirty() {
         return data.getBoolean("dirty");
     }
@@ -276,6 +341,20 @@ final class InjuryState {
         return contamination > 0 && contamination <= TICKS_PER_SECOND;
     }
 
+    boolean radiationDamageDue(int intervalSeconds) {
+        int elapsed = data.getInt("radiationDamageSeconds") + 1;
+        if (elapsed >= intervalSeconds) {
+            resetRadiationDamageClock();
+            return true;
+        }
+        data.putInt("radiationDamageSeconds", elapsed);
+        return false;
+    }
+
+    void resetRadiationDamageClock() {
+        data.remove("radiationDamageSeconds");
+    }
+
     void reset() {
         data.remove("wound");
         data.remove("bleed");
@@ -288,6 +367,8 @@ final class InjuryState {
         data.remove("wash");
         setNauseaSeconds(0);
         setVomitCooldownSeconds(0);
+        resetRadiationDamageClock();
+        clearFracture();
         disinfect();
         clearInfection();
         clearClotting();

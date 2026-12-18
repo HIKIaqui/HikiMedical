@@ -10,6 +10,7 @@ import java.util.stream.Stream;
 record TreatmentConfig(
         String bandageId,
         String antisepticId,
+        String splintId,
         String bloodBagYId,
         String bloodBagZId,
         double bandageHealingFactor,
@@ -61,7 +62,8 @@ record TreatmentConfig(
         validateId(antisepticId);
         validateId(bloodBagYId);
         validateId(bloodBagZId);
-        Set<String> treatmentIds = Set.of(bandageId, antisepticId, bloodBagYId, bloodBagZId);
+        validateId(splintId);
+        Set<String> treatmentIds = Set.of(bandageId, antisepticId, bloodBagYId, bloodBagZId, splintId);
         require(rate(bandageHealingFactor) && rate(bandageBleedTimeFactor),
                 "bandage duration factors must be between 0 and 1");
         require(rate(clottingExtraDurationPerLevel) && rate(clottingExtraLossPerLevel),

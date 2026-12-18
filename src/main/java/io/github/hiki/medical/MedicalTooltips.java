@@ -18,13 +18,17 @@ final class MedicalTooltips {
     private final InjuryConfig injuries;
     private final TreatmentConfig treatments;
 
-    private MedicalTooltips(InjuryConfig injuries, TreatmentConfig treatments) {
+    private final FractureConfig fractures;
+
+    private MedicalTooltips(InjuryConfig injuries, TreatmentConfig treatments, FractureConfig fractures) {
         this.injuries = injuries;
         this.treatments = treatments;
+        this.fractures = fractures;
     }
 
-    static void register(InjuryConfig injuries, TreatmentConfig treatments, IEventBus bus) {
-        var tooltips = new MedicalTooltips(injuries, treatments);
+    static void register(InjuryConfig injuries, TreatmentConfig treatments, FractureConfig fractures,
+                         IEventBus bus) {
+        var tooltips = new MedicalTooltips(injuries, treatments, fractures);
         bus.addListener(tooltips::addTooltip);
     }
 
@@ -37,10 +41,11 @@ final class MedicalTooltips {
         String id = consumable.getId(stack).toString();
         boolean bandage = id.equals(treatments.bandageId());
         boolean antiseptic = id.equals(treatments.antisepticId());
+        boolean splint = id.equals(treatments.splintId());
         boolean bagY = id.equals(treatments.bloodBagYId());
         boolean bagZ = id.equals(treatments.bloodBagZId());
         var dose = treatments.dose(id);
-        if (!bandage && !antiseptic && !bagY && !bagZ && dose == null) {
+        if (!bandage && !antiseptic && !splint && !bagY && !bagZ && dose == null) {
             return;
         }
         boolean details = Screen.hasShiftDown();
@@ -55,6 +60,9 @@ final class MedicalTooltips {
                 lines.add(text("bandage.loss", ChatFormatting.GRAY, number(injuries.bandagedBleedDivisor())));
                 lines.add(text("bandage.protection", ChatFormatting.GRAY));
             }
+        } else if (splint) {
+            lines.add(text("splint.duration", ChatFormatting.GREEN, number(fractures.splintRecoveryFactor() * 100)));
+            lines.add(text("splint.sprint", ChatFormatting.GRAY));
         } else if (antiseptic) {
             lines.add(text("disinfect.both", ChatFormatting.GREEN));
             lines.add(text("disinfect.infection", ChatFormatting.DARK_GRAY));

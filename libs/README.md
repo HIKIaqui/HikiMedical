@@ -67,10 +67,28 @@ na tela de criação.
 
 ## Atributos
 
-`attributes.json` configura os quatro atributos de ferimento e sangramento por
+`attributes.json` configura os atributos do mod por
 item equipado e por entidade. IDs podem ser itens ou entidades do jogo ou tags
 com prefixo `#`. Um ponto de resistência reduz a chance em um ponto percentual.
 A penetração do atacante remove pontos da resistência correspondente até zero.
 A rolagem do sangramento só acontece se o golpe abrir ferida.
 
 As tabelas dos baús e os drops dos remanescentes são configurados no modpack.
+
+## Radiação
+
+A radiação usa o composto `hiki:rads` do Create Big Pharma. O mod lê os rads
+absorvidos no plasma. A partir de 400 rads aparece a Doença por Radiação. A
+partir de 1.000, o quadro fica crítico e causa dois pontos de dano a cada
+cinco segundos de exposição crítica. A doença pode continuar apresentando
+sintomas por um tempo após cair abaixo do limiar. Ajuste os limiares, o tempo
+residual e o dano em `radiation.json`. As regras de sintomas ficam em
+`radiation_conditions` de `symptoms.json`.
+
+- `/hmedical radiation expose @s 12` aplica 12 rads de exposição. Para uma
+  fonte contínua, o modpack pode chamar o comando uma vez por segundo.
+  Cada ponto de `hiki_medical:rad_resistance` reduz a exposição em um rad.
+  Em `attributes.json`, use `rad_resistance` nas regras de equipamento.
+- `/hmedical radiation status` mostra a dose absorvida e a resistência.
+- `/hmedical radiation set @s 1100` ajusta a dose diretamente para testes.
+  Use `set @s 0` para limpar a radiação e seus efeitos.

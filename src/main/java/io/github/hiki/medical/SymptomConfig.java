@@ -8,6 +8,7 @@ import java.util.Map;
 
 record SymptomConfig(
         Map<String, List<Rule>> conditions,
+        Map<String, List<Rule>> radiationConditions,
         int nauseaStartSeconds,
         int nauseaMaximumSeconds,
         int nauseaRepeatDelaySeconds,
@@ -41,13 +42,8 @@ record SymptomConfig(
     }
 
     private SymptomConfig validate() {
-        require(conditions != null, "missing conditions");
-        conditions.forEach((id, rules) -> {
-            require(id != null && id.contains(":") && ResourceLocation.tryParse(id) != null
-                    && !Symptom.isMarker(id), "invalid symptom source " + id);
-            require(rules != null && rules.stream().allMatch(rule -> rule != null && rule.valid()),
-                    "invalid symptom rule for " + id);
-        });
+        validateConditions(conditions);
+        validateConditions(radiationConditions);
         require(nauseaStartSeconds >= 1 && nauseaStartSeconds <= nauseaMaximumSeconds
                 && validSeconds(nauseaMaximumSeconds), "invalid nausea duration");
         require(validSeconds(nauseaRepeatDelaySeconds) && validSeconds(antiemeticBaseSeconds)
@@ -56,6 +52,20 @@ record SymptomConfig(
                 && vomitHydrationLoss >= 0 && vomitHydrationLoss <= 20
                 && validSeconds(vomitPuddleSeconds), "invalid vomit loss or puddle duration");
         return this;
+    }
+
+    List<Rule> rulesFor(String source) {
+        return conditions.getOrDefault(source, radiationConditions.getOrDefault(source, List.of()));
+    }
+
+    private static void validateConditions(Map<String, List<Rule>> rulesBySource) {
+        require(rulesBySource != null, "missing conditions");
+        rulesBySource.forEach((id, rules) -> {
+            require(id != null && id.contains(":") && ResourceLocation.tryParse(id) != null
+                    && !Symptom.isMarker(id), "invalid symptom source " + id);
+            require(rules != null && rules.stream().allMatch(rule -> rule != null && rule.valid()),
+                    "invalid symptom rule for " + id);
+        });
     }
 
     int advanceNausea(int remaining, int symptomLevel, int antiemeticLevel) {

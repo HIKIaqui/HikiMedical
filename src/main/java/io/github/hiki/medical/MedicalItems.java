@@ -82,6 +82,10 @@ final class MedicalItems {
             return;
         }
         String id = consumable.getId(stack).toString();
+        if (id.equals(config.splintId()) && !InjuryState.of(player).canSplint()) {
+            event.setCanceled(true);
+            return;
+        }
         if (id.equals(config.bandageId()) && !InjuryState.of(player).canBandage()) {
             event.setCanceled(true);
             return;
@@ -94,12 +98,27 @@ final class MedicalItems {
         }
     }
 
+    void onUseTick(LivingEntityUseItemEvent.Tick event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !InjurySystem.eligible(player)) {
+            return;
+        }
+        ItemStack stack = event.getItem();
+        IConsumable consumable = IConsumable.of(stack);
+        if (consumable != null && config.splintId().equals(consumable.getId(stack).toString())
+                && !InjuryState.of(player).canSplint()) {
+            event.setCanceled(true);
+            player.stopUsingItem();
+        }
+    }
+
     void onFinished(ConsumableUseEvent event) {
         if (!(event.getUser() instanceof ServerPlayer player) || !InjurySystem.eligible(player)) {
             return;
         }
         String id = event.getConsumableId().toString();
-        if (id.equals(config.bandageId())) {
+        if (id.equals(config.splintId())) {
+            injuries.applySplint(player);
+        } else if (id.equals(config.bandageId())) {
             InjuryState state = InjuryState.of(player);
             if (state.canBandage()) {
                 state.bandage(config);
@@ -180,6 +199,7 @@ final class MedicalItems {
         give(player, new ItemStack(SYRINGE.get()));
         give(player, new ItemStack(EMPTY_BAG.get(), 4));
         give(player, animated(config.bandageId()));
+        give(player, animated(config.splintId()));
         give(player, animated(config.antisepticId()));
         give(player, animated(config.bloodBagYId()));
         give(player, animated(config.bloodBagZId()));

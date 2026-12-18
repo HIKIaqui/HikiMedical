@@ -1,0 +1,13 @@
+{
+  "display_name": "Rads",
+  "category": "radiation",
+  "color": "#9ACD32",
+  "half_life_ticks": 24000,
+  "absorption_ticks": 20,
+  "overdose_threshold": 1000000.0,
+  "tolerance_rate": 0.0,
+  "addiction_rate": 0.0,
+  "effects": [],
+  "side_effects": [],
+  "crash_effects": []
+}

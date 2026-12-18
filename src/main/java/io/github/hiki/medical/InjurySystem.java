@@ -4,9 +4,14 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -37,6 +42,10 @@ final class InjurySystem {
             ResourceLocation.fromNamespaceAndPath(HikiMedical.MOD_ID, "transfusion_reaction");
     private static final ResourceLocation ILLNESS_MODIFIER =
             ResourceLocation.fromNamespaceAndPath(HikiMedical.MOD_ID, "illness");
+    private static final ResourceLocation FRACTURE_MODIFIER =
+            ResourceLocation.fromNamespaceAndPath(HikiMedical.MOD_ID, "fracture");
+    private static final ResourceKey<DamageType> FRACTURE_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(HikiMedical.MOD_ID, "fracture"));
     private static final ResourceLocation LEGACY_ILLNESS_MODIFIER =
             ResourceLocation.fromNamespaceAndPath("kubejs", "hm_illness");
     private static final String[] LEGACY_TREATMENT_EFFECTS =
@@ -45,11 +54,14 @@ final class InjurySystem {
     private final InjuryConfig config;
     private final TreatmentConfig treatments;
     private final InfectionSystem infections;
+    private final FractureConfig fractures;
 
-    InjurySystem(InjuryConfig config, TreatmentConfig treatments, InfectionSystem infections) {
+    InjurySystem(InjuryConfig config, TreatmentConfig treatments, InfectionSystem infections,
+                 FractureConfig fractures) {
         this.config = config;
         this.treatments = treatments;
         this.infections = infections;
+        this.fractures = fractures;
     }
 
     void afterDamage(LivingDamageEvent.Post event) {
@@ -57,6 +69,11 @@ final class InjurySystem {
             return;
         }
         float damage = event.getNewDamage();
+        if (event.getSource().is(DamageTypes.FALL) && damage >= fractures.minimumFallDamage()) {
+            InjuryState state = InjuryState.of(player);
+            state.fracture(fractures.recoveryTicks(damage), fractures);
+            syncFracture(player, state);
+        }
         if (damage <= 0
                 || (event.getSource().getEntity() == null && event.getSource().getDirectEntity() == null)) {
             return;
@@ -104,7 +121,8 @@ final class InjurySystem {
             return;
         }
         InjuryState state = InjuryState.of(player);
-        if (!state.nextTickStartsPulse()) {
+        tickFracture(player, state);
+        if (!player.isAlive() || !state.nextTickStartsPulse()) {
             return;
         }
         if (state.bleedTicks() > 0) {
@@ -134,6 +152,32 @@ final class InjurySystem {
         state.wash(player.isInWater(), treatments.washTicks());
         state.contaminateIfExposed(treatments);
         sync(player, state);
+    }
+
+    private void tickFracture(ServerPlayer player, InjuryState state) {
+        if (state.tickFracture()) {
+            syncFracture(player, state);
+        } else if (state.canSplint() && player.isSprinting() && fractures.sprintDamage() > 0
+                && state.fractureSprintDamageDue(fractures.sprintDamageIntervalTicks())) {
+            var damageType = player.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(FRACTURE_DAMAGE);
+            player.hurt(new DamageSource(damageType), fractures.sprintDamage());
+        }
+    }
+
+    void applySplint(ServerPlayer player) {
+        InjuryState state = InjuryState.of(player);
+        if (state.applySplint(fractures.splintRecoveryFactor())) {
+            syncFracture(player, state);
+        }
+    }
+
+    private void syncFracture(ServerPlayer player, InjuryState state) {
+        int duration = state.fractureTicks();
+        boolean splinted = state.splinted();
+        updateEffect(player, HikiMedical.FRACTURE, splinted ? 0 : duration, 0, 0);
+        updateEffect(player, HikiMedical.IMMOBILIZED_FRACTURE, splinted ? duration : 0, 0, 0);
+        updateModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), FRACTURE_MODIFIER,
+                duration > 0 ? -fractures.movementPenalty() : 0);
     }
 
     void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
@@ -214,6 +258,7 @@ final class InjurySystem {
             slow += treatments.reactionMovementPenalty();
         }
         updateModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), ILLNESS_MODIFIER, -Math.min(0.75, slow));
+        syncFracture(player, state);
         updateMaxHealth(player, blood);
     }
 
@@ -270,8 +315,9 @@ final class InjurySystem {
         }
     }
 
-    void registerCommands(RegisterCommandsEvent event, MedicalItems items) {
+    void registerCommands(RegisterCommandsEvent event, MedicalItems items, RadiationSystem radiation) {
         var root = Commands.literal("hmedical").requires(source -> source.hasPermission(2));
+        root.then(radiation.commands());
         root.then(Commands.literal("kit").executes(context -> {
             items.giveKit(context.getSource().getPlayerOrException());
             return 1;
@@ -289,10 +335,11 @@ final class InjurySystem {
             InjuryState state = InjuryState.of(player);
             String description = String.format(Locale.ROOT,
                     "Blood: %.2f/100 (%s) | Wound: %d ticks, covered: %s | Bleeding: %d ticks (level %d)"
-                            + " | Contaminated: %s | Infection: %s (%d ticks)",
+                            + " | Contaminated: %s | Infection: %s (%d ticks) | Fracture: %d ticks, splinted: %s",
                     state.blood(), state.bloodType(player), state.woundTicks(), state.covered(),
                     state.bleedTicks(), state.bleedTicks() == 0 ? 0 : state.bleedLevel(), state.contaminationTicks() > 0,
-                    state.severeInfection() ? "severe" : state.infected() ? "common" : "none", state.infectionTicks());
+                    state.severeInfection() ? "severe" : state.infected() ? "common" : "none", state.infectionTicks(),
+                    state.fractureTicks(), state.splinted());
             context.getSource().sendSuccess(() -> Component.literal(description), false);
             return 1;
         }));

@@ -68,6 +68,14 @@
     "tremors_vertical_recoil_per_level": 0.5,
     "tremors_hip_fire_accuracy_per_level": -0.1
   },
+  "radiation.json": {
+    "sickness_threshold_rads": 400,
+    "critical_threshold_rads": 1000,
+    "sickness_linger_seconds": 60,
+    "critical_linger_seconds": 15,
+    "critical_damage": 2.0,
+    "critical_damage_interval_seconds": 5
+  },
   "symptoms.json": {
     "conditions": {
       "hiki_medical:anemia": [
@@ -86,6 +94,22 @@
         { "symptom": "nausea", "level": 1, "infection_timer_at_most": 0.25 }
       ]
     },
+    "radiation_conditions": {
+      "hiki_medical:radiation_sickness": [
+        { "symptom": "fever", "level": 1 },
+        { "symptom": "chills", "level": 1 },
+        { "symptom": "nausea", "level": 1 },
+        { "symptom": "rapid_heartbeat", "level": 1, "stamina_at_most": 0.60 },
+        { "symptom": "presyncope", "level": 1, "stamina_at_most": 0.35 }
+      ],
+      "hiki_medical:critical_radiation_sickness": [
+        { "symptom": "fever", "level": 2 },
+        { "symptom": "chills", "level": 2 },
+        { "symptom": "nausea", "level": 2 },
+        { "symptom": "rapid_heartbeat", "level": 2 },
+        { "symptom": "presyncope", "level": 2 }
+      ]
+    },
     "nausea_start_seconds": 30,
     "nausea_maximum_seconds": 90,
     "nausea_repeat_delay_seconds": 45,
@@ -95,8 +119,19 @@
     "vomit_hydration_loss": 5,
     "vomit_puddle_seconds": 120
   },
+  "fractures.json": {
+    "minimum_fall_damage": 10.0,
+    "base_recovery_seconds": 600,
+    "extra_recovery_seconds_per_hp": 60,
+    "movement_penalty": 0.4,
+    "sprint_damage": 1.0,
+    "sprint_damage_interval_ticks": 20,
+    "splint_recovery_factor": 0.25,
+    "reinjury_removes_splint": true
+  },
   "treatments.json": {
     "bandage_id": "hikimedical:bandage",
+    "splint_id": "hikimedical:splint",
     "antiseptic_id": "hikimedical:antiseptic",
     "blood_bag_y_id": "hikimedical:blood_bag_y",
     "blood_bag_z_id": "hikimedical:blood_bag_z",

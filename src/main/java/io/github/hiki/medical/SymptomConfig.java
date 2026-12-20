@@ -9,6 +9,13 @@ import java.util.Map;
 record SymptomConfig(
         Map<String, List<Rule>> conditions,
         Map<String, List<Rule>> radiationConditions,
+        Map<String, List<Rule>> additionalConditions,
+        double feverStaminaReductionPerLevel,
+        double feverMinimumStaminaFraction,
+        double organFailureBloodLossPerLevel,
+        int organFailureIntervalSeconds,
+        boolean agonizingPainPreventsSleep,
+        int recoveryLevelsPerPainLevel,
         int nauseaStartSeconds,
         int nauseaMaximumSeconds,
         int nauseaRepeatDelaySeconds,
@@ -44,6 +51,13 @@ record SymptomConfig(
     private SymptomConfig validate() {
         validateConditions(conditions);
         validateConditions(radiationConditions);
+        validateConditions(additionalConditions);
+        require(feverStaminaReductionPerLevel >= 0 && feverStaminaReductionPerLevel <= 1
+                && feverMinimumStaminaFraction > 0 && feverMinimumStaminaFraction <= 1,
+                "invalid fever stamina reduction or minimum fraction");
+        require(organFailureBloodLossPerLevel >= 0 && organFailureBloodLossPerLevel <= InjuryState.FULL_BLOOD
+                && organFailureIntervalSeconds > 0, "invalid organ failure blood loss or interval");
+        require(recoveryLevelsPerPainLevel >= 0, "invalid Recovery levels per agonizing pain level");
         require(nauseaStartSeconds >= 1 && nauseaStartSeconds <= nauseaMaximumSeconds
                 && validSeconds(nauseaMaximumSeconds), "invalid nausea duration");
         require(validSeconds(nauseaRepeatDelaySeconds) && validSeconds(antiemeticBaseSeconds)
@@ -52,6 +66,15 @@ record SymptomConfig(
                 && vomitHydrationLoss >= 0 && vomitHydrationLoss <= 20
                 && validSeconds(vomitPuddleSeconds), "invalid vomit loss or puddle duration");
         return this;
+    }
+
+    double feverPenalty(int level) {
+        return Math.min(1.0 - feverMinimumStaminaFraction, level * feverStaminaReductionPerLevel);
+    }
+
+    int painAfterRecovery(int painLevel, int recoveryLevel) {
+        int relief = recoveryLevelsPerPainLevel > 0 ? recoveryLevel / recoveryLevelsPerPainLevel : 0;
+        return Math.max(0, painLevel - relief);
     }
 
     List<Rule> rulesFor(String source) {

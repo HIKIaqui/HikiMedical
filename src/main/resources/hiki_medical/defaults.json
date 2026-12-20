@@ -14,7 +14,26 @@
     }
   },
   "client.json": {
-    "presyncope_blackout_ticks": 12
+    "presyncope_blackout_ticks": 12,
+    "pain_shake_degrees": 0.12,
+    "pain_shake_frequency_hz": 28,
+    "hallucination_sounds": [
+      "minecraft:entity.zombie.ambient",
+      "minecraft:block.wooden_door.open",
+      "minecraft:block.wooden_door.close",
+      "minecraft:block.wood.step",
+      "minecraft:entity.zombie.step",
+      "minecraft:block.chest.open"
+    ],
+    "hallucination_intervals": [
+      { "min_ticks": 360, "max_ticks": 700 },
+      { "min_ticks": 180, "max_ticks": 360 },
+      { "min_ticks": 80, "max_ticks": 180 }
+    ],
+    "hallucination_min_distance": 3.0,
+    "hallucination_max_distance": 10.0,
+    "hallucination_vertical_range": 3.0,
+    "hallucination_volume": 0.9
   },
   "infection.json": {
     "maximum_seconds": 900,
@@ -72,9 +91,7 @@
     "sickness_threshold_rads": 400,
     "critical_threshold_rads": 1000,
     "sickness_linger_seconds": 60,
-    "critical_linger_seconds": 15,
-    "critical_damage": 2.0,
-    "critical_damage_interval_seconds": 5
+    "critical_linger_seconds": 15
   },
   "symptoms.json": {
     "conditions": {
@@ -110,6 +127,23 @@
         { "symptom": "presyncope", "level": 2 }
       ]
     },
+    "additional_conditions": {
+      "hiki_medical:critical_radiation_sickness": [
+        { "symptom": "organ_failure", "level": 1 }
+      ],
+      "hiki_medical:fracture": [
+        { "symptom": "agonizing_pain", "level": 1 }
+      ],
+      "hiki_medical:severe_infection": [
+        { "symptom": "auditory_hallucinations", "level": 1, "infection_timer_at_most": 0.25 }
+      ]
+    },
+    "fever_stamina_reduction_per_level": 0.10,
+    "fever_minimum_stamina_fraction": 0.05,
+    "organ_failure_blood_loss_per_level": 2.0,
+    "organ_failure_interval_seconds": 5,
+    "agonizing_pain_prevents_sleep": true,
+    "recovery_levels_per_pain_level": 2,
     "nausea_start_seconds": 30,
     "nausea_maximum_seconds": 90,
     "nausea_repeat_delay_seconds": 45,

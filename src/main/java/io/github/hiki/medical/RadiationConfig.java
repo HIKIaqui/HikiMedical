@@ -4,9 +4,7 @@ record RadiationConfig(
         double sicknessThresholdRads,
         double criticalThresholdRads,
         int sicknessLingerSeconds,
-        int criticalLingerSeconds,
-        float criticalDamage,
-        int criticalDamageIntervalSeconds
+        int criticalLingerSeconds
 ) {
     static final MedicalJson.Section<RadiationConfig> SECTION =
             new MedicalJson.Section<>("radiation.json", RadiationConfig.class, RadiationConfig::validate);
@@ -20,9 +18,6 @@ record RadiationConfig(
         if (sicknessLingerSeconds < 0 || sicknessLingerSeconds > maxSeconds
                 || criticalLingerSeconds < 0 || criticalLingerSeconds > maxSeconds) {
             throw new IllegalArgumentException("Radiation linger times are out of range.");
-        }
-        if (!Float.isFinite(criticalDamage) || criticalDamage < 0 || criticalDamageIntervalSeconds < 1) {
-            throw new IllegalArgumentException("Critical radiation requires nonnegative damage and a positive interval.");
         }
         return this;
     }

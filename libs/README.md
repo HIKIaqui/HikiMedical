@@ -56,6 +56,23 @@ infecção. Quando várias entradas aplicam o mesmo sintoma, vale o maior nível
 - O remédio de enjoo do `/hmedical kit` usa `supportive_doses` em `treatments.json`.
   Por padrão a Ação Antiemética I devolve 1 segundo por segundo e a II devolve 3.
 
+As regras de `additional_conditions` em `symptoms.json` se somam às regras
+existentes. Elas incluem os novos sintomas mesmo em instâncias com configurações
+antigas. O maior nível de cada sintoma prevalece. Durante a exaustão do ParCool,
+os limites de stamina e os batimentos consideram a reserva em 0% até o fim da exaustão.
+
+- `fever` reduz a stamina máxima em 10% por nível, com piso de 5%. Ajuste
+  `fever_stamina_reduction_per_level` e `fever_minimum_stamina_fraction`.
+- `agonizing_pain` acompanha a fratura sem tala. A dor bloqueia o sono e causa
+  tremor visual ao segurar uma arma TaCZ ou quebrar blocos. O bloqueio usa
+  `agonizing_pain_prevents_sleep`. Em `client.json`, ajuste `pain_shake_degrees`
+  (0 desliga o tremor) e `pain_shake_frequency_hz`.
+- `auditory_hallucinations` aparece no último quarto do contador de infecção
+  grave. Em `client.json`, edite `hallucination_sounds`, alcance, variação de
+  altura e volume. A primeira entrada de `hallucination_intervals` vale para
+  o nível I, a segunda para o II e a última também vale para níveis acima dela.
+  Os tempos são em ticks (20 por segundo). Só o jogador afetado ouve o som.
+
 Em `client.json`, `presyncope_blackout_ticks` define quantos ticks a tela fica
 totalmente preta, além das transições. O padrão é 12 (0,6 s). Use 0 para desligar
 o apagão e manter a vinheta. A opção vale só no seu cliente e a duração nova
@@ -79,11 +96,12 @@ As tabelas dos baús e os drops dos remanescentes são configurados no modpack.
 
 A radiação usa o composto `hiki:rads` do Create Big Pharma. O mod lê os rads
 absorvidos no plasma. A partir de 400 rads aparece a Doença por Radiação. A
-partir de 1.000, o quadro fica crítico e causa dois pontos de dano a cada
-cinco segundos de exposição crítica. A doença pode continuar apresentando
-sintomas por um tempo após cair abaixo do limiar. Ajuste os limiares, o tempo
-residual e o dano em `radiation.json`. As regras de sintomas ficam em
-`radiation_conditions` de `symptoms.json`.
+partir de 1.000, o quadro crítico ativa `organ_failure` enquanto o efeito
+crítico durar, inclusive durante sua persistência residual. Cada pulso retira
+2 pontos de sangue por nível a cada 5 segundos. Ajuste os limiares e a duração
+em `radiation.json`. Em `symptoms.json`, ajuste `organ_failure_blood_loss_per_level`,
+`organ_failure_interval_seconds` e as regras de `radiation_conditions` e
+`additional_conditions`.
 
 - `/hmedical radiation expose @s 12` aplica 12 rads de exposição. Para uma
   fonte contínua, o modpack pode chamar o comando uma vez por segundo.

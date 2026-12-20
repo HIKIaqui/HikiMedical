@@ -341,18 +341,18 @@ final class InjuryState {
         return contamination > 0 && contamination <= TICKS_PER_SECOND;
     }
 
-    boolean radiationDamageDue(int intervalSeconds) {
-        int elapsed = data.getInt("radiationDamageSeconds") + 1;
+    boolean organFailurePulseDue(int intervalSeconds) {
+        int elapsed = data.getInt("organFailureSeconds") + 1;
         if (elapsed >= intervalSeconds) {
-            resetRadiationDamageClock();
+            resetOrganFailureClock();
             return true;
         }
-        data.putInt("radiationDamageSeconds", elapsed);
+        data.putInt("organFailureSeconds", elapsed);
         return false;
     }
 
-    void resetRadiationDamageClock() {
-        data.remove("radiationDamageSeconds");
+    void resetOrganFailureClock() {
+        data.remove("organFailureSeconds");
     }
 
     void reset() {
@@ -367,7 +367,7 @@ final class InjuryState {
         data.remove("wash");
         setNauseaSeconds(0);
         setVomitCooldownSeconds(0);
-        resetRadiationDamageClock();
+        resetOrganFailureClock();
         clearFracture();
         disinfect();
         clearInfection();

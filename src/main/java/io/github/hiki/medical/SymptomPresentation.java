@@ -1,15 +1,20 @@
 package io.github.hiki.medical;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.tacz.guns.api.item.IGun;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
 
 final class SymptomPresentation {
     private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(
@@ -17,6 +22,10 @@ final class SymptomPresentation {
     private static final ResourceLocation VIGNETTE = ResourceLocation.fromNamespaceAndPath(
             HikiMedical.MOD_ID, "textures/gui/symptom_vignette.png");
 
+    private static final double GOLDEN_ANGLE = Math.PI * (3.0 - Math.sqrt(5.0));
+    private final RandomSource random = RandomSource.create();
+    private int hallucinationLevel;
+    private int hallucinationCountdown;
     private LocalPlayer lastPlayer;
     private int now;
     private int nextChill = -1;
@@ -40,11 +49,13 @@ final class SymptomPresentation {
         modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAbove(
                 BleedingOverlay.LAYER, LAYER, presentation::render));
         gameBus.addListener(presentation::tick);
+        gameBus.addListener(presentation::shakeCamera);
         return presentation;
     }
 
     void setOptions(MedicalClientOptions options) {
         this.options = options;
+        hallucinationLevel = 0;
         if (options.presyncopeBlackoutTicks() == 0) {
             blackoutDuration = 0;
             nextBlackout = -1;
@@ -61,6 +72,7 @@ final class SymptomPresentation {
             return;
         }
         now++;
+        tickHallucinations(minecraft, player);
         tickChills(player, intensity(player, Symptom.CHILLS));
         tickPresyncope(player, intensity(player, Symptom.PRESYNCOPE));
         tickHeartbeat(minecraft, player, intensity(player, Symptom.RAPID_HEARTBEAT));
@@ -69,10 +81,75 @@ final class SymptomPresentation {
     private void reset(LocalPlayer player) {
         lastPlayer = player;
         now = 0;
+        hallucinationLevel = 0;
         nextChill = nextBlackout = -1;
         chillStart = blackoutStart = heartbeatStart = -1000;
         blackoutDuration = 0;
         chillStrength = heartbeatStrength = lastPresyncopeStrength = presyncopeStrength = 0;
+    }
+
+    private void tickHallucinations(Minecraft minecraft, LocalPlayer player) {
+        var effect = player.getEffect(Symptom.AUDITORY_HALLUCINATIONS.effect());
+        var sounds = options.hallucinationSounds();
+        if (effect == null || sounds.isEmpty() || options.hallucinationVolume() == 0) {
+            hallucinationLevel = 0;
+            return;
+        }
+        int level = effect.getAmplifier() + 1;
+        if (level == hallucinationLevel && --hallucinationCountdown > 0) {
+            return;
+        }
+
+        var interval = options.intervalFor(level);
+        hallucinationCountdown = interval.minTicks() + random.nextInt(interval.maxTicks() - interval.minTicks() + 1);
+        if (hallucinationLevel != level) {
+            hallucinationLevel = level;
+            return;
+        }
+
+        var manager = minecraft.getSoundManager();
+        int start = random.nextInt(sounds.size());
+        for (int i = 0; i < sounds.size(); i++) {
+            var id = ResourceLocation.parse(sounds.get((start + i) % sounds.size()));
+            if (manager.getSoundEvent(id) == null) {
+                continue;
+            }
+            double angle = random.nextDouble() * Math.TAU;
+            double distance = options.hallucinationMinDistance()
+                    + random.nextDouble() * (options.hallucinationMaxDistance() - options.hallucinationMinDistance());
+            double height = (random.nextDouble() * 2 - 1) * Math.min(distance, options.hallucinationVerticalRange());
+            double horizontal = Math.sqrt(distance * distance - height * height);
+            manager.play(new SimpleSoundInstance(id, SoundSource.HOSTILE, options.hallucinationVolume(),
+                    1.0F, random, false, 0, SoundInstance.Attenuation.LINEAR,
+                    player.getX() + horizontal * Math.cos(angle), player.getEyeY() + height,
+                    player.getZ() + horizontal * Math.sin(angle), false));
+            return;
+        }
+    }
+
+    private void shakeCamera(ViewportEvent.ComputeCameraAngles event) {
+        var minecraft = Minecraft.getInstance();
+        var player = minecraft.player;
+        if (player == null || event.getCamera().getEntity() != player || !player.isAlive()
+                || minecraft.isPaused() || options.painShakeDegrees() == 0) {
+            return;
+        }
+        var pain = player.getEffect(Symptom.AGONIZING_PAIN.effect());
+        if (pain == null) {
+            return;
+        }
+        boolean mining = minecraft.gameMode != null && minecraft.gameMode.isDestroying();
+        boolean holdingGun = IGun.getIGunOrNull(player.getMainHandItem()) != null
+                || IGun.getIGunOrNull(player.getOffhandItem()) != null;
+        if (!mining && !holdingGun) {
+            return;
+        }
+        // Hold each small displacement for a fixed period, independent of render FPS.
+        long sample = (long) ((now + event.getPartialTick()) * options.painShakeFrequencyHz() / 20.0);
+        double angle = sample * GOLDEN_ANGLE;
+        double radius = options.painShakeDegrees() * (2 - Math.pow(0.5, pain.getAmplifier()));
+        event.setYaw(event.getYaw() + (float) (Math.cos(angle) * radius));
+        event.setPitch(event.getPitch() + (float) (Math.sin(angle) * radius));
     }
 
     private void tickChills(LocalPlayer player, float intensity) {

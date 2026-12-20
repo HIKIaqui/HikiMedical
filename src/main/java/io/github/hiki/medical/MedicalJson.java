@@ -89,6 +89,10 @@ final class MedicalJson {
                 }
                 values.add(entry.getKey(), entry.getValue());
             });
+            if (type == RadiationConfig.class) {
+                values.remove("critical_damage");
+                values.remove("critical_damage_interval_seconds");
+            }
             return values;
         }
     }

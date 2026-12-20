@@ -10,13 +10,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -25,8 +21,6 @@ import java.util.Locale;
 
 final class RadiationSystem {
     static final ResourceLocation RADS = ResourceLocation.fromNamespaceAndPath("hiki", "rads");
-    private static final ResourceKey<DamageType> DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE,
-            ResourceLocation.fromNamespaceAndPath(HikiMedical.MOD_ID, "radiation"));
     private static final DoseForm EXPOSURE_FORM = DoseForm.INHALER;
 
     private final RadiationConfig config;
@@ -43,27 +37,18 @@ final class RadiationSystem {
     }
 
     void tick(ServerPlayer player) {
-        var state = InjuryState.of(player);
-        if (updateConditions(player, absorbedRads(player))) {
-            if (config.criticalDamage() > 0 && state.radiationDamageDue(config.criticalDamageIntervalSeconds())) {
-                var type = player.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DAMAGE);
-                player.hurt(new DamageSource(type), config.criticalDamage());
-            }
-        } else {
-            state.resetRadiationDamageClock();
-        }
+        updateConditions(player, absorbedRads(player));
     }
 
-    private boolean updateConditions(ServerPlayer player, float absorbed) {
+    private void updateConditions(ServerPlayer player, float absorbed) {
         if (absorbed >= config.criticalThresholdRads()) {
             player.removeEffect(HikiMedical.RADIATION_SICKNESS);
             keepEffect(player, HikiMedical.CRITICAL_RADIATION_SICKNESS, config.criticalLingerSeconds());
-            return true;
+            return;
         }
         if (!player.hasEffect(HikiMedical.CRITICAL_RADIATION_SICKNESS) && absorbed >= config.sicknessThresholdRads()) {
             keepEffect(player, HikiMedical.RADIATION_SICKNESS, config.sicknessLingerSeconds());
         }
-        return false;
     }
 
     private static void keepEffect(ServerPlayer player, Holder<MobEffect> effect, int lingerSeconds) {
@@ -126,7 +111,6 @@ final class RadiationSystem {
             doses.add(new PharmaDoses.DoseEntry(RADS, 0, rads, rads, EXPOSURE_FORM));
         }
         player.setData(attachment, doses);
-        InjuryState.of(player).resetRadiationDamageClock();
         player.removeEffect(HikiMedical.RADIATION_SICKNESS);
         player.removeEffect(HikiMedical.CRITICAL_RADIATION_SICKNESS);
         if (InjurySystem.eligible(player)) {

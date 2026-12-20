@@ -18,6 +18,9 @@ enum Symptom {
     @SerializedName("chills") CHILLS("chills", 0x739FE3),
     @SerializedName("rapid_heartbeat") RAPID_HEARTBEAT("rapid_heartbeat", 0xC94756),
     @SerializedName("presyncope") PRESYNCOPE("presyncope", 0x585368),
+    @SerializedName("organ_failure") ORGAN_FAILURE("organ_failure", 0x962E43),
+    @SerializedName("auditory_hallucinations") AUDITORY_HALLUCINATIONS("auditory_hallucinations", 0x966AC6),
+    @SerializedName("agonizing_pain") AGONIZING_PAIN("agonizing_pain", 0xEB6332),
     @SerializedName("nausea") NAUSEA("nausea", 0x84974B);
 
     private static final DeferredRegister<MobEffect> EFFECTS =

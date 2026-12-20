@@ -154,6 +154,15 @@ final class InjurySystem {
         sync(player, state);
     }
 
+    void loseBlood(ServerPlayer player, InjuryState state, double amount) {
+        state.addBlood(-amount);
+        if (state.blood() <= 0 && config.fatalAtZeroBlood()) {
+            player.kill();
+        } else {
+            sync(player, state);
+        }
+    }
+
     private void tickFracture(ServerPlayer player, InjuryState state) {
         if (state.tickFracture()) {
             syncFracture(player, state);
@@ -300,7 +309,7 @@ final class InjurySystem {
         }
     }
 
-    private static void updateModifier(AttributeInstance attribute, ResourceLocation id, double amount) {
+    static void updateModifier(AttributeInstance attribute, ResourceLocation id, double amount) {
         if (attribute == null) {
             return;
         }

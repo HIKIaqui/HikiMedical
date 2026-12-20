@@ -65,7 +65,8 @@ public final class HikiMedical {
         var fractures = FractureConfig.SECTION.load(configDirectory.resolve("fractures.json"));
         var treatments = TreatmentConfig.load(configDirectory.resolve("treatments.json"));
         var infection = InfectionConfig.load(configDirectory.resolve("infection.json"));
-        var symptoms = new SymptomSystem(SymptomConfig.load(configDirectory.resolve("symptoms.json")), infection);
+        var medical = new InjurySystem(injuries, treatments, new InfectionSystem(infection), fractures);
+        var symptoms = new SymptomSystem(SymptomConfig.load(configDirectory.resolve("symptoms.json")), infection, medical);
         var radiation = new RadiationSystem(RadiationConfig.SECTION.load(configDirectory.resolve("radiation.json")));
         var worldRules = MedicalWorldRules.load(configDirectory.resolve("world.json"));
         new PharmaEffects(PharmaConfig.load(configDirectory.resolve("pharma.json")), modBus);
@@ -80,7 +81,6 @@ public final class HikiMedical {
                 MedicalWorldCreation.register(gameBus);
             }
         }
-        var medical = new InjurySystem(injuries, treatments, new InfectionSystem(infection), fractures);
         var items = new MedicalItems(medical, treatments);
         new MedicalAttributes(configDirectory.resolve("attributes.json"), modBus, gameBus);
         gameBus.addListener(worldRules::applyToNewWorld);
@@ -90,6 +90,7 @@ public final class HikiMedical {
         gameBus.addListener(medical::onPlayerTick);
         gameBus.addListener(EventPriority.LOW, radiation::onPlayerTick);
         gameBus.addListener(EventPriority.LOWEST, symptoms::onPlayerTick);
+        gameBus.addListener(symptoms::onSleep);
         gameBus.addListener(medical::onLogin);
         gameBus.addListener(medical::onClone);
         gameBus.addListener(medical::onRespawn);
